@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone - Stream Movies & TV Shows</title>
+  <meta name="description" content="Watch movies and TV shows online, or stream right to your smart TV, game console, PC, Mac, mobile, tablet and more.">
+  <link rel="icon" type="image/x-icon" href="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. PROFILE SELECTION SCREEN -->
+  <div id="profile-selection" class="profile-screen active">
+    <div class="profile-container">
+      <h1>Who's watching?</h1>
+      <div class="profile-list">
+        <div class="profile-card" data-profile="user1">
+          <div class="profile-avatar" style="background-color: #E50914;">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Alex">
+          </div>
+          <span class="profile-name">Alex</span>
+        </div>
+        <div class="profile-card" data-profile="user2">
+          <div class="profile-avatar" style="background-color: #2b90f5;">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Sarah">
+          </div>
+          <span class="profile-name">Sarah</span>
+        </div>
+        <div class="profile-card" data-profile="kids">
+          <div class="profile-avatar" style="background-color: #e2a10c;">
+            <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=150&q=80" alt="Kids">
+          </div>
+          <span class="profile-name">Kids</span>
+        </div>
+        <div class="profile-card add-profile">
+          <div class="profile-avatar empty">
+            <i class="fa-solid fa-plus"></i>
+          </div>
+          <span class="profile-name">Add Profile</span>
+        </div>
+      </div>
+      <button class="manage-profiles-btn">Manage Profiles</button>
+    </div>
+  </div>
+
+  <!-- 2. MAIN HOME CONTAINER -->
+  <div id="app-container" class="app-wrapper hidden">
+    
+    <!-- STICKY NAVBAR -->
+    <header class="navbar" id="main-navbar">
+      <div class="navbar-left">
+        <div class="brand-logo" id="nav-logo">
+          <svg viewBox="0 0 111 30" width="100" height="28" fill="#E50914" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.5 0H16.3L27.2 22.1V0H33V30H27.6L16.3 7.1V30H10.5V0ZM40 0H56.5V5H45.8V12.5H55V17.5H45.8V25H57V30H40V0ZM63 0H81V5H72V30H66V5H57V0ZM86 0H102V5H92V12.5H100V17.5H92V30H86V0ZM107 0H113V30H107V0ZM118 0H124L132 15L140 0H146L135 20L146 30H140L132 18L124 30H118L129 20L118 0Z"/>
+          </svg>
+        </div>
+        <nav class="nav-links">
+          <a href="#" class="nav-link active" data-tab="home">Home</a>
+          <a href="#" class="nav-link" data-tab="tv-shows">TV Shows</a>
+          <a href="#" class="nav-link" data-tab="movies">Movies</a>
+          <a href="#" class="nav-link" data-tab="new-popular">New & Popular</a>
+          <a href="#" class="nav-link" data-tab="mylist">My List</a>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <!-- Search Bar -->
+        <div class="search-box" id="search-container">
+          <button class="search-btn" id="search-toggle-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <input type="text" id="search-input" class="search-input" placeholder="Titles, people, genres...">
+          <button class="search-clear-btn hidden" id="search-clear-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <span class="nav-item kids-label">Kids</span>
+        
+        <button class="nav-icon-btn">
+          <i class="fa-regular fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown-container">
+          <div class="profile-trigger" id="profile-dropdown-trigger">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&q=80" alt="Avatar" id="nav-avatar">
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+          <div class="profile-menu" id="profile-menu">
+            <div class="menu-item" data-profile="user2">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="Sarah">
+              <span>Sarah</span>
+            </div>
+            <div class="menu-item" data-profile="kids">
+              <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=80&q=80" alt="Kids">
+              <span>Kids</span>
+            </div>
+            <hr>
+            <div class="menu-item-link" id="switch-profile-action">Switch Profiles</div>
+            <div class="menu-item-link">Account</div>
+            <div class="menu-item-link">Help Center</div>
+            <hr>
+            <div class="menu-item-link sign-out-action" id="sign-out-btn">Sign out of Netflix</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO DYNAMIC BANNER -->
+    <section class="hero-banner" id="hero-section">
+      <div class="hero-image-overlay" id="hero-backdrop"></div>
+      <div class="hero-video-container" id="hero-video-container">
+        <!-- Autoplaying low-volume video inserted dynamically -->
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title" id="hero-title">Cosmic Odyssey</h1>
+        <p class="hero-synopsis" id="hero-synopsis">A team of elite astronauts embark on a perilous journey through a newly discovered wormhole in search of a new home for humanity as Earth faces ecological collapse.</p>
+        <div class="hero-buttons">
+          <button class="hero-btn play-btn" id="hero-play-btn">
+            <i class="fa-solid fa-play"></i> Play
+          </button>
+          <button class="hero-btn info-btn" id="hero-info-btn">
+            <i class="fa-solid fa-circle-info"></i> More Info
+          </button>
+        </div>
+      </div>
+      <div class="hero-bottom-shade"></div>
+    </section>
+
+    <!-- VIEWS: HOME ROW CATEGORIES -->
+    <main class="main-content" id="home-view">
+      <!-- Dynamically filled with movie rows in JavaScript -->
+    </main>
+
+    <!-- VIEWS: SEARCH RESULTS / GRID VIEW -->
+    <main class="main-content hidden" id="search-view">
+      <div class="view-header">
+        <h2>Search Results</h2>
+      </div>
+      <div class="search-grid" id="search-results-grid">
+        <!-- Dynamically filled -->
+      </div>
+    </main>
+
+    <!-- VIEWS: MY LIST VIEW -->
+    <main class="main-content hidden" id="mylist-view">
+      <div class="view-header">
+        <h2>My List</h2>
+      </div>
+      <div class="search-grid" id="mylist-grid">
+        <!-- Dynamically filled -->
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Audio Description</a>
+        <a href="#">Help Center</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Media Center</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Jobs</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Legal Notices</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <p class="footer-copyright">&copy; 1997-2026 Netflix, Inc. (Clone project for demo purposes)</p>
+    </footer>
+
+  </div>
+
+  <!-- 3. MOVIE DETAILS MODAL -->
+  <div class="modal-overlay hidden" id="details-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <!-- Backdrop Banner -->
+      <div class="modal-banner" id="modal-banner">
+        <div class="modal-banner-shade"></div>
+        <div class="modal-banner-controls">
+          <h2 class="modal-title" id="modal-title">Movie Title</h2>
+          <div class="modal-action-buttons">
+            <button class="modal-btn-play" id="modal-play-btn">
+              <i class="fa-solid fa-play"></i> Play
+            </button>
+            <button class="modal-btn-circle" id="modal-mylist-btn" title="Add to My List">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <button class="modal-btn-circle" id="modal-like-btn" title="Rate this title">
+              <i class="fa-regular fa-thumbs-up"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Info -->
+      <div class="modal-info-grid">
+        <div class="modal-info-left">
+          <div class="meta-row">
+            <span class="match-percentage">98% Match</span>
+            <span class="meta-item" id="modal-year">2025</span>
+            <span class="meta-badge" id="modal-rating">PG-13</span>
+            <span class="meta-item" id="modal-duration">2h 49m</span>
+            <span class="meta-badge-hd">HD</span>
+          </div>
+          <p class="modal-description" id="modal-description">
+            Detailed synopsis here.
+          </p>
+        </div>
+        <div class="modal-info-right">
+          <p><span>Cast:</span> <span class="cast-list" id="modal-cast">John Doe, Jane Smith</span></p>
+          <p><span>Genres:</span> <span class="genre-list" id="modal-genres">Sci-Fi, Adventure</span></p>
+          <p><span>This title is:</span> <span class="mood-list">Exciting, Mind-bending</span></p>
+        </div>
+      </div>
+
+      <!-- Episodes Section (Only visible for TV Shows) -->
+      <div class="modal-episodes-section hidden" id="modal-episodes-section">
+        <h3>Episodes</h3>
+        <div class="episodes-container" id="modal-episodes-list">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+      <!-- Recommended Titles / More Like This -->
+      <div class="modal-recommended-section">
+        <h3>More Like This</h3>
+        <div class="recommended-grid" id="modal-recommended-grid">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. CUSTOM FULLSCREEN VIDEO PLAYER -->
+  <div class="video-player-container hidden" id="custom-video-player">
+    <video id="player-video" src="" preload="auto"></video>
+    
+    <!-- Custom Controls overlay -->
+    <div class="player-controls-overlay" id="player-controls-overlay">
+      
+      <!-- Top header -->
+      <div class="player-top-bar">
+        <button class="player-back-btn" id="player-back-btn">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="player-title" id="player-media-title">Cosmic Odyssey</span>
+      </div>
+
+      <!-- Center Big buttons -->
+      <div class="player-center-controls">
+        <button class="player-center-btn" id="player-rewind-btn" title="Rewind 10s">
+          <i class="fa-solid fa-backward-10"></i>
+        </button>
+        <button class="player-center-btn play-pause-main" id="player-play-toggle" title="Play/Pause">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <button class="player-center-btn" id="player-forward-btn" title="Fast Forward 10s">
+          <i class="fa-solid fa-forward-10"></i>
+        </button>
+      </div>
+
+      <!-- Bottom controls panel -->
+      <div class="player-bottom-panel">
+        
+        <!-- Skip Intro Button (Conditional) -->
+        <button class="skip-intro-btn hidden" id="player-skip-intro-btn">Skip Intro</button>
+
+        <!-- Scrub / Progress bar -->
+        <div class="timeline-container" id="timeline-container">
+          <div class="timeline">
+            <div class="timeline-bar" id="timeline-progress"></div>
+            <div class="timeline-handle" id="timeline-handle"></div>
+          </div>
+          <span class="timeline-time" id="player-time-display">00:00 / 00:00</span>
+        </div>
+
+        <div class="player-controls-row">
+          <div class="controls-left">
+            <button class="player-btn" id="player-bottom-play-btn" title="Play/Pause">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <div class="volume-container">
+              <button class="player-btn" id="player-mute-btn" title="Mute/Unmute">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+              <input type="range" class="volume-slider" id="player-volume-slider" min="0" max="1" step="0.05" value="1">
+            </div>
+          </div>
+          <div class="controls-right">
+            <button class="player-btn speed-btn" id="player-speed-btn" title="Speed">1x</button>
+            <div class="speed-menu hidden" id="speed-menu">
+              <div data-speed="0.75">0.75x</div>
+              <div data-speed="1" class="active">Normal</div>
+              <div data-speed="1.25">1.25x</div>
+              <div data-speed="1.5">1.5x</div>
+              <div data-speed="2">2x</div>
+            </div>
+            <button class="player-btn" id="player-fullscreen-btn" title="Fullscreen">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script Import -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
